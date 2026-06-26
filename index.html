@@ -339,9 +339,11 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-stroke: 0.8px rgba(0,0,0,0.9);
+  paint-order: stroke fill;
   letter-spacing: 2px;
   text-shadow: none;
-  filter: drop-shadow(0 0 10px rgba(212,175,55,0.5)) drop-shadow(0 2px 8px rgba(0,0,0,0.9)) drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+  filter: drop-shadow(0 0 10px rgba(212,175,55,0.4));
   animation: nameSharp 1.5s var(--easing) both;
   position: relative;
   z-index: 2;
@@ -349,8 +351,75 @@ body {
   line-height: 1.1;
 }
 @keyframes nameSharp {
-  from { filter: blur(10px) drop-shadow(0 0 10px rgba(212,175,55,0.5)) drop-shadow(0 2px 8px rgba(0,0,0,0.9)); opacity: 0; }
-  to   { filter: blur(0)    drop-shadow(0 0 10px rgba(212,175,55,0.5)) drop-shadow(0 2px 8px rgba(0,0,0,0.9)) drop-shadow(0 4px 12px rgba(0,0,0,0.6)); opacity: 1; }
+  from { filter: blur(10px) drop-shadow(0 0 10px rgba(212,175,55,0.4)); opacity: 0; }
+  to   { filter: blur(0)    drop-shadow(0 0 10px rgba(212,175,55,0.4)); opacity: 1; }
+}
+
+/* Birthday frame */
+#birthday-frame {
+  position: relative;
+  width: 420px;
+  max-width: 88vw;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(212,175,55,0.55);
+  border-radius: 16px;
+  padding: 22px 40px;
+  text-align: center;
+  box-shadow:
+    0 0 30px rgba(212,175,55,0.12),
+    inset 0 0 20px rgba(255,255,255,0.05);
+  opacity: 0;
+  animation: fadeInUp 1.2s var(--easing) 3.2s both;
+}
+
+.bday-corner {
+  position: absolute;
+  color: rgba(212,175,55,0.7);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+.bday-tl { top: 7px;  left: 10px; }
+.bday-tr { top: 7px;  right: 10px; }
+.bday-bl { bottom: 7px; left: 10px; }
+.bday-br { bottom: 7px; right: 10px; }
+
+.bday-top-line,
+.bday-bottom-line {
+  width: 75%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5), transparent);
+  margin: 6px auto;
+}
+
+.bday-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.bday-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  color: rgba(212,175,55,0.9);
+  text-transform: uppercase;
+}
+
+.bday-divider {
+  color: rgba(212,175,55,0.5);
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+}
+
+.bday-date {
+  font-family: 'Alex Brush', cursive;
+  font-size: 2.2rem;
+  color: #000000;
+  -webkit-text-fill-color: #000000;
+  filter: drop-shadow(0 1px 3px rgba(255,255,255,0.3));
+  letter-spacing: 1px;
 }
 
 /* Parents card */
@@ -376,33 +445,33 @@ body {
 
 .parents-divider {
   color: var(--gold);
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   letter-spacing: 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .parent-col {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 .parent-label {
   font-family: 'Cinzel Decorative', 'Cormorant SC', serif;
   color: var(--gold);
   font-weight: 700;
-  font-size: 0.65rem;
-  letter-spacing: 3px;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
   text-transform: uppercase;
 }
 .parent-name {
   font-family: 'Cormorant Garamond', serif;
-  color: #1a1a1a;
-  font-size: 1.3rem;
-  font-weight: 400;
+  color: #000000;
+  font-size: 2rem;
+  font-weight: 600;
 }
 
 /* Corner flourishes */
@@ -933,7 +1002,9 @@ body {
   background-clip: text;
   letter-spacing: 3px;
   text-align: center;
-  filter: drop-shadow(0 1px 0px rgba(0,0,0,1)) drop-shadow(0 2px 6px rgba(0,0,0,0.9)) drop-shadow(0 4px 10px rgba(0,0,0,0.6));
+  -webkit-text-stroke: 0.6px rgba(0,0,0,0.85);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
   opacity: 0;
   animation: pageReveal 0.8s var(--easing) 0.4s both;
 }
@@ -1106,6 +1177,8 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-stroke: 0.5px rgba(0,0,0,0.8);
+  paint-order: stroke fill;
   filter: drop-shadow(0 0 10px rgba(212,175,55,0.4));
   text-align: center;
 }
@@ -1116,6 +1189,8 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-stroke: 0.5px rgba(0,0,0,0.75);
+  paint-order: stroke fill;
   filter: drop-shadow(0 0 12px rgba(212,175,55,0.5));
 }
 .final-divider {
@@ -1136,6 +1211,8 @@ body {
   font-family: 'Parisienne', cursive;
   font-size: 1.5rem;
   color: var(--gold);
+  -webkit-text-stroke: 0.4px rgba(0,0,0,0.7);
+  paint-order: stroke fill;
   opacity: 0.9;
   letter-spacing: 2px;
 }
@@ -1384,6 +1461,21 @@ body {
     <div class="bubble-deco bubble-moon">☽</div>
     <div class="bubble-deco bubble-bear-l">🧸</div>
     <div class="bubble-deco bubble-bear-r">🧸</div>
+  </div>
+
+  <!-- Birthday frame -->
+  <div id="birthday-frame">
+    <div class="bday-corner bday-tl">✦</div>
+    <div class="bday-corner bday-tr">✦</div>
+    <div class="bday-corner bday-bl">✦</div>
+    <div class="bday-corner bday-br">✦</div>
+    <div class="bday-top-line"></div>
+    <div class="bday-inner">
+      <span class="bday-label">YAZEN's BIRTHDAY</span>
+      <div class="bday-divider">— ✦ —</div>
+      <span class="bday-date">27 Juin 2026</span>
+    </div>
+    <div class="bday-bottom-line"></div>
   </div>
 
   <!-- Parents card -->
@@ -1765,7 +1857,7 @@ const pages = [
     and sharing life's beautiful moments with you.<br><br>
     <em>Your brothers —</em><br>
     <span style="font-family:'Cinzel Decorative',serif;font-size:0.75rem;letter-spacing:2px;color:var(--gold);line-height:2.2;">
-    YACINE · ABOUDA · HAMOUDA<br>
+    YACINE · HAMOUDA<br>
     ADEM · ANIS · DJAMEL<br>
     MED · AMINE · MED (Gosto)<br>
     MOUAD · DJAWAD
@@ -1806,36 +1898,133 @@ function createAudioContext() {
 }
 
 function startMusicBox() {
-  /* Simple music-box pentatonic melody loop */
-  const notes = [523.25, 659.26, 783.99, 880, 1046.5, 880, 783.99, 659.26,
-                 523.25, 587.33, 659.26, 783.99, 659.26, 523.25, 440, 523.25];
-  const durations = [0.4, 0.4, 0.4, 0.4, 0.6, 0.4, 0.4, 0.4,
-                     0.4, 0.4, 0.6, 0.4, 0.4, 0.6, 0.4, 0.8];
-  let t = audioCtx.currentTime + 0.1;
+  /* ── لحن عاطفي هادئ — warm sine melody + reverb + soft pad + bass ── */
 
-  function playLoop() {
-    if (!audioCtx) return;
-    for (let i = 0; i < notes.length; i++) {
-      const osc = audioCtx.createOscillator();
+  /* Reverb convolver for warmth */
+  function createReverb(duration = 3, decay = 2) {
+    const len = audioCtx.sampleRate * duration;
+    const impulse = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const ch = impulse.getChannelData(c);
+      for (let i = 0; i < len; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+      }
+    }
+    const conv = audioCtx.createConvolver();
+    conv.buffer = impulse;
+    return conv;
+  }
+
+  const reverb = createReverb(4, 2.5);
+  const reverbGain = audioCtx.createGain();
+  reverbGain.gain.value = 0.45;
+  reverb.connect(reverbGain);
+  reverbGain.connect(musicGain);
+
+  /* Play a single note — pure sine, slow attack & long release */
+  function playNote(freq, startTime, duration, volume = 0.13) {
+    const osc  = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const osc2 = audioCtx.createOscillator(); // soft octave below for warmth
+    const gain2 = audioCtx.createGain();
+
+    osc.type  = 'sine';
+    osc2.type = 'sine';
+    osc.frequency.value  = freq;
+    osc2.frequency.value = freq / 2;
+
+    /* Dry signal */
+    gain.gain.setValueAtTime(0, startTime);
+    gain.gain.linearRampToValueAtTime(volume, startTime + 0.18);
+    gain.gain.setValueAtTime(volume, startTime + duration * 0.55);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.connect(gain);
+    gain.connect(musicGain);
+
+    /* Sub-octave very soft */
+    gain2.gain.setValueAtTime(0, startTime);
+    gain2.gain.linearRampToValueAtTime(volume * 0.25, startTime + 0.2);
+    gain2.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.9);
+    osc2.connect(gain2);
+    gain2.connect(musicGain);
+
+    /* Wet reverb signal */
+    const wetGain = audioCtx.createGain();
+    wetGain.gain.setValueAtTime(0, startTime);
+    wetGain.gain.linearRampToValueAtTime(volume * 0.6, startTime + 0.2);
+    wetGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.connect(wetGain);
+    wetGain.connect(reverb);
+
+    osc.start(startTime);  osc.stop(startTime + duration + 0.5);
+    osc2.start(startTime); osc2.stop(startTime + duration + 0.5);
+  }
+
+  /* ── The melody — slow, emotional, lullaby in C major ──
+     Inspired by calm Arabic/cinematic lullabies, slow 3/4 feel */
+  const BPM   = 52; // very slow
+  const BEAT  = 60 / BPM;
+  const C4  = 261.63, D4  = 293.66, E4  = 329.63,
+        F4  = 349.23, G4  = 392.00, A4  = 440.00,
+        B4  = 493.88, C5  = 523.25, D5  = 587.33,
+        E5  = 659.26, F5  = 698.46, G5  = 783.99,
+        A3  = 220.00, G3  = 196.00, F3  = 174.61,
+        E3  = 164.81, C3  = 130.81;
+
+  /* Phrase — notes as [frequency, beats] */
+  const phrase = [
+    [G4,  2 ], [E4,  1 ],
+    [C4,  2 ], [D4,  1 ],
+    [E4,  2 ], [G4,  1 ],
+    [A4,  3 ],
+    [G4,  2 ], [F4,  1 ],
+    [E4,  2 ], [D4,  1 ],
+    [C4,  3 ],
+    [E4,  2 ], [G4,  1 ],
+    [A4,  2 ], [G4,  1 ],
+    [F4,  2 ], [E4,  1 ],
+    [D4,  3 ],
+    [C5,  2 ], [B4,  1 ],
+    [A4,  2 ], [G4,  1 ],
+    [F4,  2 ], [E4,  1 ],
+    [G4,  3 ],
+    [E4,  2 ], [D4,  1 ],
+    [C4,  4 ],
+  ];
+
+  /* Bass — soft, one note per measure */
+  const bass = [C3, C3, C3, A3, A3, C3, C3, G3, G3, F3, F3, C3, C3, C3];
+
+  function schedulePhraseStart(startT) {
+    let t = startT;
+    phrase.forEach(([freq, beats]) => {
+      const dur = beats * BEAT * 1.15; // slight legato overlap
+      playNote(freq, t, dur, 0.14);
+      t += beats * BEAT;
+    });
+
+    /* Bass notes — one every 3 beats */
+    let bt = startT;
+    bass.forEach(freq => {
+      const osc  = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
-      osc.frequency.value = notes[i];
-      osc.connect(gain);
-      gain.connect(musicGain);
+      osc.frequency.value = freq;
+      osc.connect(gain); gain.connect(musicGain);
+      gain.gain.setValueAtTime(0, bt);
+      gain.gain.linearRampToValueAtTime(0.055, bt + 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.0001, bt + BEAT * 3 * 0.9);
+      osc.start(bt); osc.stop(bt + BEAT * 3);
+      bt += BEAT * 3;
+    });
 
-      const d = durations[i];
-      gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(0.18, t + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + d * 0.85);
-      osc.start(t);
-      osc.stop(t + d);
-      t += d * 0.92;
-    }
     /* Schedule next loop */
-    const loopDuration = durations.reduce((a,b)=>a+b,0) * 0.92;
-    setTimeout(playLoop, loopDuration * 1000 - 200);
+    const totalBeats = phrase.reduce((s, [, b]) => s + b, 0);
+    const loopDur = totalBeats * BEAT;
+    setTimeout(() => schedulePhraseStart(audioCtx.currentTime + 0.1), (loopDur - 0.5) * 1000);
   }
-  playLoop();
+
+  schedulePhraseStart(audioCtx.currentTime + 0.8);
   musicPlaying = true;
 }
 
